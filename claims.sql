@@ -1,0 +1,112 @@
+-- Self-contained table for query_sql_db (Insurance Fraud use case, synthetic data). fraud_label removed: it is the answer key.
+DROP TABLE IF EXISTS claims;
+CREATE TABLE claims (
+    claim_id TEXT PRIMARY KEY,
+    policyholder_id TEXT NOT NULL,
+    incident_date TEXT NOT NULL,
+    claimed_amount REAL NOT NULL,
+    provider_id TEXT NOT NULL,
+    device_fingerprint TEXT NOT NULL,
+    claim_description TEXT,
+    bank_account TEXT,
+    address TEXT);
+INSERT INTO claims VALUES ('CLM0001', 'PH0001', '2026-01-12', 48000.0, 'PROV001', 'DEV001', 'Rear collision with repeated repair invoices', 'BANK001', 'ADDR001');
+INSERT INTO claims VALUES ('CLM0002', 'PH0002', '2026-01-15', 62000.0, 'PROV001', 'DEV002', 'Medical reimbursement with inflated bills', 'BANK002', 'ADDR002');
+INSERT INTO claims VALUES ('CLM0003', 'PH0003', '2026-01-17', 9500.0, 'PROV003', 'DEV003', 'Windshield replacement', 'BANK003', 'ADDR003');
+INSERT INTO claims VALUES ('CLM0004', 'PH0004', '2026-01-19', 81000.0, 'PROV002', 'DEV001', 'Large bodily injury settlement', 'BANK001', 'ADDR001');
+INSERT INTO claims VALUES ('CLM0005', 'PH0005', '2026-01-22', 15000.0, 'PROV004', 'DEV004', 'Water damage after pipe leakage', 'BANK004', 'ADDR004');
+INSERT INTO claims VALUES ('CLM0006', 'PH0006', '2026-01-24', 72000.0, 'PROV001', 'DEV005', 'Multiple surgery invoices', 'BANK002', 'ADDR002');
+INSERT INTO claims VALUES ('CLM0007', 'PH0007', '2026-01-26', 18000.0, 'PROV005', 'DEV006', 'Minor collision', 'BANK005', 'ADDR005');
+INSERT INTO claims VALUES ('CLM0008', 'PH0008', '2026-01-28', 56000.0, 'PROV002', 'DEV001', 'Repeated accident with same garage', 'BANK001', 'ADDR001');
+INSERT INTO claims VALUES ('CLM0009', 'PH0009', '2026-01-30', 43000.0, 'PROV006', 'DEV007', 'Fire damage', 'BANK006', 'ADDR006');
+INSERT INTO claims VALUES ('CLM0010', 'PH0010', '2026-02-02', 92000.0, 'PROV001', 'DEV002', 'Total vehicle loss', 'BANK002', 'ADDR002');
+INSERT INTO claims VALUES ('CLM0011', 'PH0011', '2026-02-03', 12400.0, 'PROV003', 'DEV008', 'Minor bumper damage', 'BANK007', 'ADDR007');
+INSERT INTO claims VALUES ('CLM0012', 'PH0012', '2026-02-04', 54000.0, 'PROV002', 'DEV001', 'Multiple claims from shared device', 'BANK001', 'ADDR001');
+INSERT INTO claims VALUES ('CLM0013', 'PH0013', '2026-02-05', 8900.0, 'PROV004', 'DEV009', 'Side mirror replacement', 'BANK008', 'ADDR008');
+INSERT INTO claims VALUES ('CLM0014', 'PH0014', '2026-02-06', 31000.0, 'PROV005', 'DEV010', 'Engine overheating after service', 'BANK009', 'ADDR009');
+INSERT INTO claims VALUES ('CLM0015', 'PH0015', '2026-02-07', 68000.0, 'PROV001', 'DEV002', 'Duplicate billing ring suspect', 'BANK002', 'ADDR002');
+INSERT INTO claims VALUES ('CLM0016', 'PH0016', '2026-02-08', 14500.0, 'PROV006', 'DEV011', 'Hail damage on vehicle roof', 'BANK010', 'ADDR010');
+INSERT INTO claims VALUES ('CLM0017', 'PH0017', '2026-02-09', 22000.0, 'PROV003', 'DEV012', 'Theft of personal belongings inside car', 'BANK011', 'ADDR011');
+INSERT INTO claims VALUES ('CLM0018', 'PH0018', '2026-02-10', 75000.0, 'PROV002', 'DEV001', 'Suspicious bodily injury claim', 'BANK001', 'ADDR001');
+INSERT INTO claims VALUES ('CLM0019', 'PH0019', '2026-02-11', 11000.0, 'PROV004', 'DEV013', 'Scratch marks repair', 'BANK012', 'ADDR012');
+INSERT INTO claims VALUES ('CLM0020', 'PH0020', '2026-02-12', 19500.0, 'PROV005', 'DEV014', 'Tire puncture and rim replacement', 'BANK013', 'ADDR013');
+INSERT INTO claims VALUES ('CLM0021', 'PH0021', '2026-02-13', 61000.0, 'PROV001', 'DEV002', 'Repeated provider billing anomaly', 'BANK002', 'ADDR002');
+INSERT INTO claims VALUES ('CLM0022', 'PH0022', '2026-02-14', 13000.0, 'PROV006', 'DEV015', 'Brake failure incident', 'BANK014', 'ADDR014');
+INSERT INTO claims VALUES ('CLM0023', 'PH0023', '2026-02-15', 17500.0, 'PROV003', 'DEV016', 'Flood damage indoors', 'BANK015', 'ADDR015');
+INSERT INTO claims VALUES ('CLM0024', 'PH0024', '2026-02-16', 83000.0, 'PROV002', 'DEV001', 'Shared bank account payout flag', 'BANK001', 'ADDR001');
+INSERT INTO claims VALUES ('CLM0025', 'PH0025', '2026-02-17', 25000.0, 'PROV004', 'DEV017', 'AC compression breakdown', 'BANK016', 'ADDR016');
+INSERT INTO claims VALUES ('CLM0026', 'PH0026', '2026-02-18', 16000.0, 'PROV005', 'DEV018', 'Door panel replacement', 'BANK017', 'ADDR017');
+INSERT INTO claims VALUES ('CLM0027', 'PH0027', '2026-02-19', 79000.0, 'PROV001', 'DEV005', 'Inflated medical invoices', 'BANK002', 'ADDR002');
+INSERT INTO claims VALUES ('CLM0028', 'PH0028', '2026-02-20', 12000.0, 'PROV006', 'DEV019', 'Glass crack repair', 'BANK018', 'ADDR018');
+INSERT INTO claims VALUES ('CLM0029', 'PH0029', '2026-02-21', 21000.0, 'PROV003', 'DEV020', 'Key loss and lock cylinder replacement', 'BANK019', 'ADDR019');
+INSERT INTO claims VALUES ('CLM0030', 'PH0030', '2026-02-22', 88000.0, 'PROV002', 'DEV001', 'High risk provider network link', 'BANK001', 'ADDR001');
+INSERT INTO claims VALUES ('CLM0031', 'PH0031', '2026-02-23', 10500.0, 'PROV004', 'DEV021', 'Headlight repair', 'BANK020', 'ADDR020');
+INSERT INTO claims VALUES ('CLM0032', 'PH0032', '2026-02-24', 27000.0, 'PROV005', 'DEV022', 'Transmission fluid leak', 'BANK021', 'ADDR021');
+INSERT INTO claims VALUES ('CLM0033', 'PH0033', '2026-02-25', 64000.0, 'PROV001', 'DEV002', 'Staged accident pattern match', 'BANK002', 'ADDR002');
+INSERT INTO claims VALUES ('CLM0034', 'PH0034', '2026-02-26', 15500.0, 'PROV006', 'DEV023', 'Minor scratches on bumper', 'BANK022', 'ADDR022');
+INSERT INTO claims VALUES ('CLM0035', 'PH0035', '2026-02-27', 18500.0, 'PROV003', 'DEV024', 'Shattered rear window', 'BANK023', 'ADDR023');
+INSERT INTO claims VALUES ('CLM0036', 'PH0036', '2026-02-28', 71000.0, 'PROV002', 'DEV001', 'Organized syndicate device reuse', 'BANK001', 'ADDR001');
+INSERT INTO claims VALUES ('CLM0037', 'PH0037', '2026-03-01', 14000.0, 'PROV004', 'DEV025', 'Water leak in home kitchen', 'BANK024', 'ADDR024');
+INSERT INTO claims VALUES ('CLM0038', 'PH0038', '2026-03-02', 23000.0, 'PROV005', 'DEV026', 'Electrical failure on dash', 'BANK025', 'ADDR025');
+INSERT INTO claims VALUES ('CLM0039', 'PH0039', '2026-03-03', 69000.0, 'PROV001', 'DEV005', 'Inflated surgical fees', 'BANK002', 'ADDR002');
+INSERT INTO claims VALUES ('CLM0040', 'PH0040', '2026-03-04', 11500.0, 'PROV006', 'DEV027', 'Dent repair on side door', 'BANK026', 'ADDR026');
+INSERT INTO claims VALUES ('CLM0041', 'PH0041', '2026-03-05', 26000.0, 'PROV003', 'DEV028', 'Radiator leak service', 'BANK027', 'ADDR027');
+INSERT INTO claims VALUES ('CLM0042', 'PH0042', '2026-03-06', 85000.0, 'PROV002', 'DEV001', 'High frequency claim submitter', 'BANK001', 'ADDR001');
+INSERT INTO claims VALUES ('CLM0043', 'PH0043', '2026-03-07', 13500.0, 'PROV004', 'DEV029', 'Battery failure towing', 'BANK028', 'ADDR028');
+INSERT INTO claims VALUES ('CLM0044', 'PH0044', '2026-03-08', 29000.0, 'PROV005', 'DEV030', 'Suspension damage repair', 'BANK029', 'ADDR029');
+INSERT INTO claims VALUES ('CLM0045', 'PH0045', '2026-03-09', 59000.0, 'PROV001', 'DEV002', 'Multiple claims connected to PROV001', 'BANK002', 'ADDR002');
+INSERT INTO claims VALUES ('CLM0046', 'PH0046', '2026-03-10', 16500.0, 'PROV006', 'DEV031', 'Minor home storm damage', 'BANK030', 'ADDR030');
+INSERT INTO claims VALUES ('CLM0047', 'PH0047', '2026-03-11', 20500.0, 'PROV003', 'DEV032', 'Exhaust pipe replacement', 'BANK031', 'ADDR031');
+INSERT INTO claims VALUES ('CLM0048', 'PH0048', '2026-03-12', 91000.0, 'PROV002', 'DEV001', 'Syndicate banking address link', 'BANK001', 'ADDR001');
+INSERT INTO claims VALUES ('CLM0049', 'PH0049', '2026-03-13', 12800.0, 'PROV004', 'DEV033', 'Shattered side mirror', 'BANK032', 'ADDR032');
+INSERT INTO claims VALUES ('CLM0050', 'PH0050', '2026-03-14', 24000.0, 'PROV005', 'DEV034', 'Minor fender bender', 'BANK033', 'ADDR033');
+INSERT INTO claims VALUES ('CLM0051', 'PH0051', '2026-03-15', 73000.0, 'PROV001', 'DEV005', 'Phantom billing ring suspect', 'BANK002', 'ADDR002');
+INSERT INTO claims VALUES ('CLM0052', 'PH0052', '2026-03-16', 15000.0, 'PROV006', 'DEV035', 'Car roof dent due to tree branch', 'BANK034', 'ADDR034');
+INSERT INTO claims VALUES ('CLM0053', 'PH0053', '2026-03-17', 28000.0, 'PROV003', 'DEV036', 'Brake system overhaul', 'BANK035', 'ADDR035');
+INSERT INTO claims VALUES ('CLM0054', 'PH0054', '2026-03-18', 86000.0, 'PROV002', 'DEV001', 'Suspicious bodily injury repeat', 'BANK001', 'ADDR001');
+INSERT INTO claims VALUES ('CLM0055', 'PH0055', '2026-03-19', 11800.0, 'PROV004', 'DEV037', 'Tire replacement after nail', 'BANK036', 'ADDR036');
+INSERT INTO claims VALUES ('CLM0056', 'PH0056', '2026-03-20', 22500.0, 'PROV005', 'DEV038', 'Water damage in home basement', 'BANK037', 'ADDR037');
+INSERT INTO claims VALUES ('CLM0057', 'PH0057', '2026-03-21', 67000.0, 'PROV001', 'DEV002', 'Shared bank account payout flag', 'BANK002', 'ADDR002');
+INSERT INTO claims VALUES ('CLM0058', 'PH0058', '2026-03-22', 14200.0, 'PROV006', 'DEV039', 'Bumper paint restoration', 'BANK038', 'ADDR038');
+INSERT INTO claims VALUES ('CLM0059', 'PH0059', '2026-03-23', 19800.0, 'PROV003', 'DEV040', 'Windshield crack propagation', 'BANK039', 'ADDR039');
+INSERT INTO claims VALUES ('CLM0060', 'PH0060', '2026-03-24', 94000.0, 'PROV002', 'DEV001', 'Total loss claim staged incident', 'BANK001', 'ADDR001');
+INSERT INTO claims VALUES ('CLM0061', 'PH0061', '2026-03-25', 13200.0, 'PROV004', 'DEV041', 'Minor garage dent', 'BANK040', 'ADDR040');
+INSERT INTO claims VALUES ('CLM0062', 'PH0062', '2026-03-26', 25500.0, 'PROV005', 'DEV042', 'Alternator breakdown towing', 'BANK041', 'ADDR041');
+INSERT INTO claims VALUES ('CLM0063', 'PH0063', '2026-03-27', 63000.0, 'PROV001', 'DEV005', 'Duplicate clinic bill submission', 'BANK002', 'ADDR002');
+INSERT INTO claims VALUES ('CLM0064', 'PH0064', '2026-03-28', 16000.0, 'PROV006', 'DEV043', 'Minor collision with parking post', 'BANK042', 'ADDR042');
+INSERT INTO claims VALUES ('CLM0065', 'PH0065', '2026-03-29', 21500.0, 'PROV003', 'DEV044', 'Key Fob replacement and sync', 'BANK043', 'ADDR043');
+INSERT INTO claims VALUES ('CLM0066', 'PH0066', '2026-03-30', 77000.0, 'PROV002', 'DEV001', 'Cross-policy shared device match', 'BANK001', 'ADDR001');
+INSERT INTO claims VALUES ('CLM0067', 'PH0067', '2026-03-31', 10900.0, 'PROV004', 'DEV045', 'Tail light glass crack', 'BANK044', 'ADDR044');
+INSERT INTO claims VALUES ('CLM0068', 'PH0068', '2026-04-01', 30500.0, 'PROV005', 'DEV046', 'Engine belt snap service', 'BANK045', 'ADDR045');
+INSERT INTO claims VALUES ('CLM0069', 'PH0069', '2026-04-02', 70000.0, 'PROV001', 'DEV002', 'High risk provider network link', 'BANK002', 'ADDR002');
+INSERT INTO claims VALUES ('CLM0070', 'PH0070', '2026-04-03', 12500.0, 'PROV006', 'DEV047', 'Scratched paint job', 'BANK046', 'ADDR046');
+INSERT INTO claims VALUES ('CLM0071', 'PH0071', '2026-04-04', 18000.0, 'PROV003', 'DEV048', 'Small pipe burst in bathroom', 'BANK047', 'ADDR047');
+INSERT INTO claims VALUES ('CLM0072', 'PH0072', '2026-04-05', 82000.0, 'PROV002', 'DEV001', 'Recycled bank account fraud pattern', 'BANK001', 'ADDR001');
+INSERT INTO claims VALUES ('CLM0073', 'PH0073', '2026-04-06', 14800.0, 'PROV004', 'DEV049', 'Side door latch repair', 'BANK048', 'ADDR048');
+INSERT INTO claims VALUES ('CLM0074', 'PH0074', '2026-04-07', 23500.0, 'PROV005', 'DEV050', 'Trunk hydraulic strut replacement', 'BANK049', 'ADDR049');
+INSERT INTO claims VALUES ('CLM0075', 'PH0075', '2026-04-08', 66000.0, 'PROV001', 'DEV005', 'Inflated medical invoices', 'BANK002', 'ADDR002');
+INSERT INTO claims VALUES ('CLM0076', 'PH0076', '2026-04-09', 11200.0, 'PROV006', 'DEV051', 'Windshield wiper motor service', 'BANK050', 'ADDR050');
+INSERT INTO claims VALUES ('CLM0077', 'PH0077', '2026-04-10', 27500.0, 'PROV003', 'DEV052', 'Oil pan leak repair', 'BANK051', 'ADDR051');
+INSERT INTO claims VALUES ('CLM0078', 'PH0078', '2026-04-11', 90000.0, 'PROV002', 'DEV001', 'Organized fraud ring cluster', 'BANK001', 'ADDR001');
+INSERT INTO claims VALUES ('CLM0079', 'PH0079', '2026-04-12', 13900.0, 'PROV004', 'DEV053', 'Rear view camera failure', 'BANK052', 'ADDR052');
+INSERT INTO claims VALUES ('CLM0080', 'PH0080', '2026-04-13', 20000.0, 'PROV005', 'DEV054', 'Minor fender scrape', 'BANK053', 'ADDR053');
+INSERT INTO claims VALUES ('CLM0081', 'PH0081', '2026-04-14', 71500.0, 'PROV001', 'DEV002', 'Repeated provider billing anomaly', 'BANK002', 'ADDR002');
+INSERT INTO claims VALUES ('CLM0082', 'PH0082', '2026-04-15', 15200.0, 'PROV006', 'DEV055', 'Airbag warning light sensor service', 'BANK054', 'ADDR054');
+INSERT INTO claims VALUES ('CLM0083', 'PH0083', '2026-04-16', 22000.0, 'PROV003', 'DEV056', 'Home window storm damage', 'BANK055', 'ADDR055');
+INSERT INTO claims VALUES ('CLM0084', 'PH0084', '2026-04-17', 87000.0, 'PROV002', 'DEV001', 'Device reuse velocity alert', 'BANK001', 'ADDR001');
+INSERT INTO claims VALUES ('CLM0085', 'PH0085', '2026-04-18', 11700.0, 'PROV004', 'DEV057', 'Flat tire towing cost', 'BANK056', 'ADDR056');
+INSERT INTO claims VALUES ('CLM0086', 'PH0086', '2026-04-19', 24500.0, 'PROV005', 'DEV058', 'Radiator fan failure', 'BANK057', 'ADDR057');
+INSERT INTO claims VALUES ('CLM0087', 'PH0087', '2026-04-20', 68500.0, 'PROV001', 'DEV005', 'Staged medical claim ring', 'BANK002', 'ADDR002');
+INSERT INTO claims VALUES ('CLM0088', 'PH0088', '2026-04-21', 13000.0, 'PROV006', 'DEV059', 'Door dent repair', 'BANK058', 'ADDR058');
+INSERT INTO claims VALUES ('CLM0089', 'PH0089', '2026-04-22', 19000.0, 'PROV003', 'DEV060', 'Sunroof seal leak', 'BANK059', 'ADDR059');
+INSERT INTO claims VALUES ('CLM0090', 'PH0090', '2026-04-23', 93000.0, 'PROV002', 'DEV001', 'Shared address and bank account link', 'BANK001', 'ADDR001');
+INSERT INTO claims VALUES ('CLM0091', 'PH0091', '2026-04-24', 12100.0, 'PROV004', 'DEV061', 'Headlight bulb socket repair', 'BANK060', 'ADDR060');
+INSERT INTO claims VALUES ('CLM0092', 'PH0092', '2026-04-25', 26500.0, 'PROV005', 'DEV062', 'Power steering pump fix', 'BANK061', 'ADDR061');
+INSERT INTO claims VALUES ('CLM0093', 'PH0093', '2026-04-26', 65000.0, 'PROV001', 'DEV002', 'Multiple claims connected to PROV001', 'BANK002', 'ADDR002');
+INSERT INTO claims VALUES ('CLM0094', 'PH0094', '2026-04-27', 14100.0, 'PROV006', 'DEV063', 'Minor car dent from shopping cart', 'BANK062', 'ADDR062');
+INSERT INTO claims VALUES ('CLM0095', 'PH0095', '2026-04-28', 21000.0, 'PROV003', 'DEV064', 'Brake pad replacement', 'BANK063', 'ADDR063');
+INSERT INTO claims VALUES ('CLM0096', 'PH0096', '2026-04-29', 84000.0, 'PROV002', 'DEV001', 'Syndicate network ring match', 'BANK001', 'ADDR001');
+INSERT INTO claims VALUES ('CLM0097', 'PH0097', '2026-04-30', 11600.0, 'PROV004', 'DEV065', 'Horn replacement service', 'BANK064', 'ADDR064');
+INSERT INTO claims VALUES ('CLM0098', 'PH0098', '2026-05-01', 23800.0, 'PROV005', 'DEV066', 'Exhaust manifold crack fix', 'BANK065', 'ADDR065');
+INSERT INTO claims VALUES ('CLM0099', 'PH0099', '2026-05-02', 76000.0, 'PROV001', 'DEV005', 'Phantom treatment invoice suspect', 'BANK002', 'ADDR002');
+INSERT INTO claims VALUES ('CLM0100', 'PH0100', '2026-05-03', 18200.0, 'PROV006', 'DEV067', 'Clean record minor fender repair', 'BANK066', 'ADDR066');
